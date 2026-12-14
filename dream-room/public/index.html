@@ -107,6 +107,20 @@
   <link rel="stylesheet" href="./controls.css" />
   <script type="module" src="./app.js"></script>
   <script type="module" src="./ambience.js"></script>
+<style id="home-guide-style">
+.home-guide { width: min(640px, 100%); margin: 34px auto 0; padding: 0 4px 40px; text-align: left; color: #e3e9ea; font-size: 15px; line-height: 2; letter-spacing: .04em; }
+.home-guide h2 { font-size: 18px; font-weight: 400; letter-spacing: .1em; margin: 30px 0 8px; color: #eef0e8; text-align: center; }
+.home-guide h3 { font-size: 16px; font-weight: 400; margin: 16px 0 2px; color: #f2dfb5; }
+.home-guide p, .home-guide li { margin: 0 0 10px; }
+.home-guide ul, .home-guide ol { padding-left: 1.4em; margin: 0 0 12px; }
+.home-guide strong { font-weight: 400; color: #f2dfb5; }
+.home-guide a { color: #c9e5f1; text-underline-offset: 4px; }
+.home-guide-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-bottom: 8px; }
+.home-guide-links a { display: block; border: 1px solid #d4e7f040; border-radius: 18px; padding: 14px 16px; background: #d9e9ff0a; text-decoration: none; text-align: center; }
+.home-guide-links span { display: block; font-size: 16px; color: #eef0e8; letter-spacing: .08em; }
+.home-guide-links small { display: block; font-size: 12px; color: #b4c9dc; line-height: 1.7; margin-top: 2px; }
+@media (max-width: 520px) { .home-guide-links { grid-template-columns: 1fr; } }
+</style>
 </head>
 <body>
   <div id="app">
@@ -131,6 +145,30 @@
       <p id="lobby-message" class="sr-only" role="status" aria-live="polite">正在看看房間裡有多少人……</p>
       <p class="lobby-footnote" data-i18n="footnote" data-home-text="footnote" style="--home-item-scale:1.05;--home-item-color:#bec8cf"><span class="phrase">隨機成為一顆夢球 ·</span> <span class="phrase">不用帳號，</span><span class="phrase">也沒有聊天，</span><span class="phrase">但每一個都是真實的陪伴</span></p>
       <p style="text-align:center;margin:16px 0 0;font-size:12px"><a href="./about.html" style="color:#bec8cf;text-underline-offset:4px">關於夢的部屋・使用說明</a></p>
+<!-- home-guide:start -->
+<section class="home-guide" aria-label="夢的部屋介紹">
+<div class="home-guide-links">
+<a href="./notes/"><span>睡眠與夢的小筆記</span><small>睡不著、做夢、睡前放鬆的 19 篇文章</small></a>
+<a href="./companion/"><span>陪伴</span><small>深夜醒著時，陪你待一下的 5 篇短文</small></a>
+</div>
+<h2>夢的部屋是什麼？</h2>
+<p>夢的部屋是一個不用下載、不用註冊的陪伴型網頁。打開它，你會變成一顆小小的夢球，躺在雲朵上，在星空房間裡慢慢漂浮。</p>
+<p>房間裡的其他夢球，都是此刻也還醒著的真人。大家不聊天、不打字，只是一起待在同一片夜色裡。不用說什麼，也有人陪著。</p>
+<h2>怎麼進房間？</h2>
+<ol><li>選一個房間：「夜潮」或「霧藍」。每個房間最多 10 個人。</li><li>系統會隨機給你一顆夢球，不需要帳號。</li><li>想聽聲音的話，可以選水流、海浪、柴火或白噪音，再調音量。聲音一開始是關著的。</li><li>設定播放時間：15、30、60 分鐘，或一直播下去。時間到聲音會自己停，不用起來關。</li></ol>
+<h2>誰適合來夢的部屋？</h2>
+<ul><li>夜裡睡不著，不想一個人醒著的人</li><li>想有人陪，但今天不想說話的人</li><li>讀書、工作、發呆時，想要一點安靜陪伴的人</li></ul>
+<h2>常見問題</h2>
+<h3>需要下載 App 或註冊嗎？</h3>
+<p>不用。用手機或電腦的瀏覽器打開就能進房間，也不用留名字或信箱。</p>
+<h3>別人看得到我是誰嗎？</h3>
+<p>看不到。別人只會看到一顆夢球，沒有名字、沒有帳號，也沒有聊天功能。</p>
+<h3>為什麼沒有聲音？</h3>
+<p>聲音預設是關的，要先在房間裡打開。用 iPhone 的話，請確認手機側邊的靜音鍵沒有打開。</p>
+<h2>也可以去這裡走走</h2>
+<ul><li>睡前想聽一句話，可以到<a href="https://raindeercoffee.com/sacred-tarot/">神聖抽牌</a>抽一張本日小語。</li><li>想更了解夢的部屋，可以看<a href="./about.html">關於夢的部屋・使用說明</a>。</li></ul>
+</section>
+<!-- home-guide:end -->
     </main>
     <main id="room-view" class="room-view hidden">
       <section class="room-toolbar quiet-ui" aria-label="房間資訊" data-i18n-aria="room-info">

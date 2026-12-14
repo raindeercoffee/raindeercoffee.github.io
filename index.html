@@ -1209,6 +1209,33 @@
     </div>
   </section>
 
+  <!-- rooms:start -->
+  <section class="section-block" id="rooms">
+    <div class="section-inner">
+      <div class="section-head">
+        <div class="section-kicker">Two quiet rooms</div>
+        <h2 class="section-title">雨鹿的兩個小房間</h2>
+        <p class="section-desc">喝咖啡以外，雨鹿還有兩個安靜的角落，留給想慢下來的你。</p>
+      </div>
+      <div class="rooms-grid">
+        <a class="info-card room-link" href="https://raindeercoffee.com/sacred-tarot/">
+          <h3>神聖抽牌 →</h3>
+          <p>免費線上抽牌，托特塔羅、易經、脈輪牌和每日小語，陪你把心裡的事看清楚一點。</p>
+        </a>
+        <a class="info-card room-link" href="https://raindeercoffee.com/dream-room/">
+          <h3>夢的部屋 →</h3>
+          <p>不用下載、不用註冊的星空陪伴網頁。化身一顆夢球躺在雲上，和其他還醒著的人安靜地待在一起。</p>
+        </a>
+      </div>
+    </div>
+    <style>
+      #rooms .rooms-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+      #rooms .room-link { display: block; text-decoration: none; color: inherit; transition: transform .2s ease; }
+      #rooms .room-link:hover { transform: translateY(-3px); }
+      @media (max-width: 760px) { #rooms .rooms-grid { grid-template-columns: 1fr; } }
+    </style>
+  </section>
+  <!-- rooms:end -->
   <footer>
     © 2026 RAINDEER COFFEE ・ 雨鹿焙煎所
   </footer>

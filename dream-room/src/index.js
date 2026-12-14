@@ -61,6 +61,15 @@ export default {
       url.pathname = '/index.html';
       request = new Request(url, request);
     }
+    // 文章區與陪伴區：沒有結尾斜線就補上，資料夾網址讀裡面的 index.html
+    if (/^\/(notes|companion)(\/[a-z0-9-]+)?$/.test(url.pathname)) {
+      url.pathname = `/dream-room${url.pathname}/`;
+      return Response.redirect(url.href, 308);
+    }
+    if (/^\/(notes|companion)\/([a-z0-9-]+\/)?$/.test(url.pathname)) {
+      url.pathname += 'index.html';
+      request = new Request(url, request);
+    }
     return env.ASSETS.fetch(request);
   }
 };
