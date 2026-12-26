@@ -8,7 +8,7 @@
 
 AUTH: user said「做完就可以先推上去我買網域的git的raindeer了 後面就斜線網址夢的部屋(改英文) 推完給我網址」。
 
-2026-12-26 起，Cloudflare Workers Builds 已連到本倉庫：推到 main 就會在 dream-room/ 自動執行 npx wrangler deploy。
+2026-12-26 起，Cloudflare Workers Builds 已連到本倉庫：推到 main 就會在 dream-room/ 自動執行 npx wrangler deploy。Build watch paths 只包含 `dream-room/*`，只改咖啡官網不會重新部署；一次推送 20 個以上提交時，Cloudflare 會略過這個條件照樣部署。
 
 發布是否成功，須以實際部署與正式網址驗收紀錄為準，設定檔存在不代表已上線。手動部署指令 npm run deploy；預檢 npx wrangler deploy --dry-run。不要切換雲端帳號或改其他網站。
 
