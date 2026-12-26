@@ -8,7 +8,9 @@
 
 AUTH: user said「做完就可以先推上去我買網域的git的raindeer了 後面就斜線網址夢的部屋(改英文) 推完給我網址」。
 
-發布是否成功，須以實際部署與正式網址驗收紀錄為準，設定檔存在不代表已上線。部署指令 npm run deploy；預檢 npx wrangler deploy --dry-run。不要切換雲端帳號或改其他網站。
+2026-12-26 起，Cloudflare Workers Builds 已連到本倉庫：推到 main 就會在 dream-room/ 自動執行 npx wrangler deploy。
+
+發布是否成功，須以實際部署與正式網址驗收紀錄為準，設定檔存在不代表已上線。手動部署指令 npm run deploy；預檢 npx wrangler deploy --dry-run。不要切換雲端帳號或改其他網站。
 
 ## 本機執行
 
