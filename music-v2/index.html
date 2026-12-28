@@ -116,8 +116,8 @@ button.key,button.main.key{background:light-dark(#4a3b35,#e8d6c8);border-color:l
 </section>
 <section id="card" role="tabpanel" aria-label="抽到的歌">
 <div id="slots"></div>
-<div class="row"><button class="main" id="draw" type="button">抽一張</button><button id="copy" class="key" type="button">複製指令</button></div>
-<p class="soft guide">「抽一張」：幫你配好曲風、樂器和歌聲。不喜歡就再抽，喜歡的那一格可以按「留住」，下次抽就不會換掉。<br>「複製指令」：複製下面「貼進 Suno 的指令」那一段，接著照下面的說明貼進 Suno。</p>
+<div class="row"><button class="main" id="draw" type="button">抽一張</button><button id="unlock" type="button">全部放開</button><button id="copy" class="key" type="button">複製指令</button></div>
+<p class="soft guide">「抽一張」：幫你配好曲風、樂器和歌聲。不喜歡就再抽，喜歡的那一格可以按「留住」，下次抽就不會換掉。再按一次「已留住」就放開。<br>「全部放開」：一次把所有留住的格子都放開，抽一張就會全部重新配。<br>「複製指令」：複製下面「貼進 Suno 的指令」那一段，接著照下面的說明貼進 Suno。</p>
 </section>
 
 <style>
@@ -369,6 +369,7 @@ const draw=()=>{const x=st.now,L=st.lock;x.e=0;x.l=0;
  const soft=SOFT.includes(x.s);for(const k in X)if(!L[k]){const ks=Object.keys(X[k]).filter(j=>!(soft&&X[k][j][5]>0)&&!(j==="dialog"&&x.v!=="duo"));x[k]=(k==="z"||k==="t")&&Math.random()<.4?"":k==="z"&&(x.v==="no"||x.v==="hum"||x.v==="choir")?"":pick(ks,k+"_")}
  changed()};
 $("draw").addEventListener("click",draw);
+$("unlock").addEventListener("click",()=>{st.lock={};save();say("都放開了，按「抽一張」就會全部重新配。")});
 $("copy").addEventListener("click",()=>copy(styleText(st.now),"複製好了，貼到 Suno 的 Style 那一格。"));
 $("copy2").addEventListener("click",()=>copy(styleText(st.now),"複製好了，貼到 Suno 的 Style 那一格。"));
 $("copyLyr").addEventListener("click",()=>copy(lyr(st.now),"複製好了，貼到 Lyrics 那一格，再填上歌詞。"));
