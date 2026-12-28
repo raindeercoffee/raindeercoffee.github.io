@@ -75,6 +75,10 @@ button.main{background:var(--hot);color:var(--onhot);border-color:var(--hot)}
 <div class="row"><button type="button" class="main" id="play">彈給我聽</button><button type="button" id="less">拍子太快</button><button type="button" id="more">拍子太慢</button></div>
 <p class="soft" style="margin-top:10px">聽聽看像不像你哼的。拍子怪怪的，就按太快或太慢，它會重算。</p>
 <div class="row"><button type="button" class="main" id="use">放進我的歌</button><button type="button" id="mid">存成 MIDI</button><button type="button" id="cpjp">複製簡譜</button></div>
+<h2 style="font-size:20px;margin-top:28px">問問你的 AI</h2>
+<p class="soft">Gemini、ChatGPT、Claude 都可以。它看得懂你哼的旋律，會照著給建議。</p>
+<div class="row"><button type="button" class="main" id="hai">複製給我的 AI</button><button type="button" id="hsh" hidden>把錄音也傳給它</button></div>
+<p class="soft" style="margin-top:8px">貼給 AI，再把它的回答整段複製，貼回下面的格子。</p>
 </div>
 </section>
 <section id="card" role="tabpanel" aria-label="抽到的歌">
@@ -144,6 +148,8 @@ input[type=range]{width:100%;height:44px;accent-color:var(--hot);margin:0}
 <div class="row"><button type="button" id="ai">複製給 AI，請它帶我調</button><a id="gem" href="https://gemini.google.com/app" target="_blank" rel="noopener">打開 Gemini</a></div>
 <style>#gem{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border:1px solid var(--line);border-radius:24px;background:var(--card);color:var(--ink);text-decoration:none}</style>
 <p class="soft" style="margin-top:8px">貼給 Gemini、ChatGPT 或 Claude 都可以。</p>
+</div>
+<div id="backbox">
 <label for="back" style="display:block;margin-top:22px">AI 回答以後，整段複製，貼回這裡：</label>
 <textarea id="back" rows="4" style="width:100%;margin-top:6px;font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px"></textarea>
 <div class="row"><button type="button" id="read">讀進來</button></div>
@@ -433,9 +439,9 @@ $("rec").addEventListener("click",async()=>{
  stopPlay();const bits=[];mr=new MediaRecorder(sm);const t0=Date.now();
  const tick=setInterval(()=>{const n=Math.floor((Date.now()-t0)/1000);$("rec").textContent=`正在聽 ${n} 秒，哼完按一下`;if(n>=60&&mr.state==="recording")mr.stop()},250);
  mr.ondataavailable=e=>e.data.size&&bits.push(e.data);
- mr.onstop=async()=>{clearInterval(tick);sm.getTracks().forEach(t=>t.stop());$("rec").classList.remove("on");$("rec").textContent="按一下，重新哼";listen(await new Blob(bits,{type:mr.mimeType}).arrayBuffer())};
+ mr.onstop=async()=>{clearInterval(tick);sm.getTracks().forEach(t=>t.stop());$("rec").classList.remove("on");$("rec").textContent="按一下，重新哼";const bl=new Blob(bits,{type:mr.mimeType});setClip(bl,"我哼的歌."+(/mp4|aac/.test(mr.mimeType)?"m4a":"webm"));listen(await bl.arrayBuffer())};
  mr.start(500);$("rec").classList.add("on");$("rec").textContent="正在聽 0 秒，哼完按一下";hs("")});
-$("up").addEventListener("change",async e=>{const f=e.target.files[0];if(!f)return;ac();if(f.size>1.5e8){hs("檔案太大了，請剪到一分鐘以內。");return}listen(await f.arrayBuffer())});
+$("up").addEventListener("change",async e=>{const f=e.target.files[0];if(!f)return;ac();if(f.size>1.5e8){hs("檔案太大了，請剪到一分鐘以內。");return}setClip(f,f.name);listen(await f.arrayBuffer())});
 $("play").addEventListener("click",()=>{if(!H)return;if(playing.length){stopPlay();$("play").textContent="彈給我聽";return}
  const c=ac(),t0=c.currentTime+.15,T=60/H.bpm;const tone=(f,t,l,g,ty)=>{const o=c.createOscillator(),v=c.createGain();o.type=ty;o.frequency.value=f;v.gain.setValueAtTime(0,t);v.gain.linearRampToValueAtTime(g,t+.012);v.gain.exponentialRampToValueAtTime(.001,t+l);o.connect(v);v.connect(c.destination);o.start(t);o.stop(t+l+.03);playing.push(o);return o};
  let end=0;for(const n of H.notes){const f=440*2**((n.m+(n.m<57?12:0)-69)/12),l=Math.max(.25,n.len*T*1.05);tone(f,t0+n.at*T,l,.3,"triangle");tone(f*2,t0+n.at*T,l*.6,.06,"sine");end=Math.max(end,n.at+n.len)}
@@ -444,6 +450,12 @@ $("play").addEventListener("click",()=>{if(!H)return;if(playing.length){stopPlay
 const redo=k=>{if(!H||H.bpm*k<30||H.bpm*k>240)return;stopPlay();$("play").textContent="彈給我聽";H={...H,bpm:H.bpm*k,notes:H.notes.map(n=>({m:n.m,at:n.at*k,len:n.len*k}))};st.hum=H;save();hs("改好了，再聽一次看看。")};
 $("less").addEventListener("click",()=>redo(.5));$("more").addEventListener("click",()=>redo(2));
 $("use").addEventListener("click",()=>{if(!H)return;const x=st.now;x.b=Math.max(50,Math.min(170,Math.round(H.bpm)));x.k=KN[H.key]+(H.minor?" minor":" major");st.lock.b=true;st.tab="a";changed();say("速度和調已經換成你的歌。按「抽一張」，幫它找曲風。");$("tabs").scrollIntoView({block:"start"})});
+let clip=null;
+const setClip=(b,n)=>{clip=new File([b],n,{type:b.type||"audio/mp4"});$("hsh").hidden=false};
+const shapes=()=>"每個組合一定要自己寫成一行，格式和這行完全一樣，不要用表格，也不要換行：\n"+line({...st.now,b:Math.max(50,Math.min(170,Math.round(H.bpm)))})+"\n\n速度請都寫 "+Math.max(50,Math.min(170,Math.round(H.bpm)))+"。熱鬧和明亮是 -2 到 2，0 是剛剛好。樂器最多三種。只能用下面這些名稱：\n\n曲風："+names(S)+"\n心情："+names(M)+"\n樂器："+names(I)+"\n歌聲："+names(V)+Object.keys(X).map(k=>"\n"+XN[k]+"："+names(X[k])+"、不指定").join("");
+$("hai").addEventListener("click",async()=>{if(!H)return;st.now.k=KN[H.key]+(H.minor?" minor":" major");save();await copy("我哼了一段自己的旋律，已經用程式轉成簡譜。我不懂樂理，請用白話跟我說。\n\n"+jtext(H)+"\n調："+kz(st.now.k)+"\n（底線代表半拍，橫線代表多唱一拍，「高」和「低」是高八度和低八度。程式可能聽錯一兩個音。）\n\n請先用一兩句話告訴我，這段旋律給人什麼感覺，適合當主歌還是副歌。再給我五個適合它的編曲組合，彼此要不同。\n\n"+shapes(),"複製好了，貼給你的 AI。等它回答，再貼回下面的格子。");hs($("msg").textContent)});
+$("hsh").addEventListener("click",async()=>{if(!clip)return;try{if(navigator.canShare?.({files:[clip]})){await navigator.share({files:[clip]});return}}catch(e){if(e.name==="AbortError")return}
+ if(window.claude?.use){hs("這裡傳不了檔案，請直接把語音備忘錄傳給你的 AI。");return}const a=document.createElement("a"),u=URL.createObjectURL(clip);a.href=u;a.download=clip.name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);hs("錄音存好了，到你的 AI 裡面按加號，附上這個檔案。")});
 $("cpjp").addEventListener("click",async()=>{await copy(jtext(H),"簡譜複製好了。");hs($("msg").textContent)});
 const midi=h=>{const v=n=>{const o=[n&127];while(n>>=7)o.unshift(n&127|128);return o},ev=[];for(const n of h.notes){ev.push([Math.round(n.at*480),1,n.m]);ev.push([Math.round((n.at+n.len)*480)-10,0,n.m])}ev.sort((a,b)=>a[0]-b[0]||a[1]-b[1]);
  const u=Math.round(6e7/h.bpm),t=[0,255,81,3,u>>16&255,u>>8&255,u&255,0,255,88,4,4,2,24,8,0,192,0];let p=0;for(const [a,on,m] of ev){t.push(...v(Math.max(0,a-p)),on?144:128,m,on?90:0);p=Math.max(p,a)}t.push(0,255,47,0);const L=t.length;
