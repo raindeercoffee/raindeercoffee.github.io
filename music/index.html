@@ -133,7 +133,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--hot);margin:0}
 <p class="soft guide">怎麼貼進 Suno：<br>只用指令：打開 Suno 的「Create（創作）」，切到「Custom（自訂）」，把指令貼進「Style（曲風）」那格，歌詞骨架貼進「Lyrics（歌詞）」那格。</p>
 <div id="exBox"><p class="soft" style="margin-top:14px">這一段貼到 Exclude Styles，意思是「不要這些」。</p><p class="out" id="ex" lang="en"></p><div class="row"><button id="copyEx" type="button">複製「不要這些」</button></div></div>
 <h2>歌詞骨架</h2>
-<p class="soft">貼到 Lyrics 那一格，再把歌詞寫進每一段的空白。中括號裡的英文是給 Suno 看的提示，不要刪。</p>
+<p class="soft">這段只要貼過去，不用貼回來：按「複製歌詞骨架」，貼進 Suno 的 Lyrics（歌詞）那一格，再到 Suno 裡把你的歌詞寫進每一段的空白就好。中括號裡的英文是給 Suno 看的提示，不要刪。</p>
 <p class="out" id="lyr" lang="en" style="white-space:pre-wrap"></p>
 <div class="row"><button id="copyLyr" type="button">複製歌詞骨架</button></div>
 <p id="msg" role="status"></p>
@@ -266,7 +266,7 @@ whistle:["口哨收尾","吹著口哨慢慢走掉。","Otis Redding〈(Sittin' O
 scene:["環境音遠去","音樂停了，留下火車聲、海浪聲。","The Beach Boys〈Caroline, No〉","ends with fading ambient sounds","music stops, ambient sounds fade away",0],
 noise:["噪音崩塌","所有聲音亂成一團，像房子倒下來。","地下絲絨 The Velvet Underground〈European Son〉","ends in chaotic noise and feedback","chaotic noise, guitar feedback, collapse",1]};
 const X={o:O,f:F,z:Z,t:N,c:C},XN={o:"開場",f:"鋪陳",z:"唱法",t:"轉折",c:"收尾"};
-const $=i=>document.getElementById(i),KEY="song-draw-1";
+const $=i=>document.getElementById(i),KEY="song-draw-class-1";
 const has=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
 const NAMES={s:"曲風",m:"心情",i:"樂器",v:"歌聲",b:"速度",...XN};
 const SOFT=["lullaby","newage","lofi","waltz","bossa","ballad","acoustic","kids","retro","jazz"];
@@ -372,7 +372,9 @@ $("read").addEventListener("click",()=>{ideas=parse($("back").value.replace(/\*/
 $("got").addEventListener("click",e=>{const g=e.target.closest("[data-g]")?.dataset.g;if(g==null)return;const f=ideas[g];st.now={...f,k:st.now.k||"",i:[...f.i]};st.tab="b";changed();$("tabs").scrollIntoView({block:"start"})});
 const KN=["C","C#","D","D#","E","F","F#","G","G#","A","A#","B"],kz=k=>k?k.replace(" major"," 大調").replace(" minor"," 小調"):"";
 $("hk").innerHTML='<option value="">不指定</option>'+["major","minor"].flatMap(m=>KN.map(k=>`<option value="${k} ${m}">${kz(k+" "+m)}</option>`)).join("");
-const start=d=>{if(d)load(d);else{try{load(JSON.parse(localStorage.getItem(KEY)))}catch(e){}}paint()};
+// 學員版不讀哼歌的資料：從舊存檔搬過來時，拿掉哼歌帶進來的調和速度
+const fromOld=()=>{const o=JSON.parse(localStorage.getItem("song-draw-1")||"null");if(o&&o.hum&&o.now){o.now.k="";if(o.lock)delete o.lock.b;if(S[o.now.s])o.now.b=Math.round((S[o.now.s][3]+S[o.now.s][4])/4)*2}if(o)delete o.hum;return o};
+const start=d=>{if(d)load(d);else{try{const mine=localStorage.getItem(KEY);load(mine?JSON.parse(mine):fromOld())}catch(e){}}paint()};
 start();
 window.claude?.hot?.ready?.(d=>{if(d&&d.now)start(d)});
 }
