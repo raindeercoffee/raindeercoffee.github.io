@@ -46,6 +46,9 @@ button.main{background:var(--hot);color:var(--onhot);border-color:var(--hot)}
 #tabs button{min-height:52px;font-size:18px;padding:8px 6px}
 #tabs [aria-selected=true]{background:var(--hot);color:var(--onhot);border-color:var(--hot)}
 [hidden]{display:none!important}
+.guide{margin-top:10px;font-size:15px;line-height:1.7}
+.idea{width:100%;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 16px}
+.idea p{margin-bottom:10px}
 </style>
 <div id="tabs" role="tablist"><button type="button" role="tab" id="tabH" aria-controls="hum" aria-selected="false">哼歌</button><button type="button" role="tab" id="tabA" aria-controls="card" aria-selected="true">抽籤</button><button type="button" role="tab" id="tabB" aria-controls="hand" aria-selected="false">自己調</button></div>
 <style>
@@ -105,6 +108,7 @@ button.main{background:var(--hot);color:var(--onhot);border-color:var(--hot)}
 <section id="card" role="tabpanel" aria-label="抽到的歌">
 <div id="slots"></div>
 <div class="row"><button class="main" id="draw" type="button">抽一張</button><button id="copy" type="button">複製指令</button></div>
+<p class="soft guide">「抽一張」：幫你配好曲風、樂器和歌聲。不喜歡就再抽，喜歡的那一格可以按「留住」，下次抽就不會換掉。<br>「複製指令」：複製下面「貼進 Suno 的指令」那一段，接著照下面的說明貼進 Suno。</p>
 </section>
 
 <style>
@@ -119,6 +123,7 @@ select{appearance:none;-webkit-appearance:none;width:100%;min-height:50px;margin
 input[type=range]{width:100%;height:44px;accent-color:var(--hot);margin:0}
 </style>
 <section id="hand" role="tabpanel" aria-labelledby="tabB" hidden>
+<p class="soft guide" style="margin:0 0 6px">每一格都可以點開來換。換好以後，滑到最下面「貼進 Suno 的指令」，按「複製指令」。</p>
 <label for="hs">曲風</label><select id="hs"></select>
 <label for="hm">心情</label><select id="hm"></select>
 <label for="i0">主要樂器</label><select id="i0"></select>
@@ -147,6 +152,8 @@ input[type=range]{width:100%;height:44px;accent-color:var(--hot);margin:0}
 </style>
 <p class="soft">貼到 Style 那一格。英文看不懂沒關係，意思就是上面選的那些。</p>
 <p class="out" id="style" lang="en"></p>
+<div class="row"><button type="button" class="main" id="copy2">複製指令</button></div>
+<p class="soft guide">怎麼貼進 Suno：<br>只用指令：打開 Suno 的「Create（創作）」，切到「Custom（自訂）」，把指令貼進「Style（曲風）」那格，歌詞骨架貼進「Lyrics（歌詞）」那格。<br>加上你哼的旋律：用電腦打開 Suno 的「Create」，選「Simple（簡單）」，上傳在「哼歌」存好的 MIDI 檔，把指令貼進描述的格子，再按「Create」。這要 Pro 或 Premier 方案，手機上沒有這個功能。</p>
 <div id="exBox"><p class="soft" style="margin-top:14px">這一段貼到 Exclude Styles，意思是「不要這些」。</p><p class="out" id="ex" lang="en"></p><div class="row"><button id="copyEx" type="button">複製「不要這些」</button></div></div>
 <h2>歌詞骨架</h2>
 <p class="soft">貼到 Lyrics 那一格，再把歌詞寫進每一段的空白。中括號裡的英文是給 Suno 看的提示，不要刪。</p>
@@ -173,7 +180,8 @@ input[type=range]{width:100%;height:44px;accent-color:var(--hot);margin:0}
 <div id="backbox">
 <label for="back" style="display:block;margin-top:22px">AI 回答以後，整段複製，貼回這裡：</label>
 <textarea id="back" rows="4" style="width:100%;margin-top:6px;font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px"></textarea>
-<div class="row"><button type="button" id="read">讀進來</button></div>
+<div class="row"><button type="button" class="main" id="read">讀進來</button></div>
+<p class="soft guide">貼好以後按「讀進來」，AI 給的每一組建議會變成下面的一張卡片。</p>
 <div id="got" class="row"></div>
 <p id="gmsg" role="status"></p>
 </div>
@@ -333,7 +341,9 @@ const paint=()=>{
 };
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}window.claude?.hot?.snapshot?.(()=>st);paint()};
 const say=t=>{$("msg").textContent=t};
-const copy=async(t,done)=>{$("fall").hidden=true;try{await navigator.clipboard.writeText(t);say(done)}catch(e){$("fall").hidden=false;$("fall").value=t;$("fall").focus();$("fall").select();say("沒辦法自動複製，請到最下面長按文字，全選後複製。")}};
+let lastBtn=null;document.addEventListener("click",e=>{lastBtn=e.target.closest?.("button")||null},true);
+const flash=b=>{if(!b)return;const old=b.dataset.l||b.textContent;b.dataset.l=old;b.textContent="已複製 ✓";clearTimeout(b._t);b._t=setTimeout(()=>{b.textContent=old},2500)};
+const copy=async(t,done)=>{$("fall").hidden=true;const b=lastBtn;try{await navigator.clipboard.writeText(t);say(done);flash(b)}catch(e){$("fall").hidden=false;$("fall").value=t;$("fall").focus();$("fall").select();say("沒辦法自動複製，請到最下面長按文字，全選後複製。")}};
 const changed=()=>{rated=false;say("");save()};
 const draw=()=>{const x=st.now,L=st.lock;x.e=0;x.l=0;
  if(!L.s)x.s=pick(Object.keys(S),"s");
@@ -345,6 +355,7 @@ const draw=()=>{const x=st.now,L=st.lock;x.e=0;x.l=0;
  changed()};
 $("draw").addEventListener("click",draw);
 $("copy").addEventListener("click",()=>copy(styleText(st.now),"複製好了，貼到 Suno 的 Style 那一格。"));
+$("copy2").addEventListener("click",()=>copy(styleText(st.now),"複製好了，貼到 Suno 的 Style 那一格。"));
 $("copyLyr").addEventListener("click",()=>copy(lyr(st.now),"複製好了，貼到 Lyrics 那一格，再填上歌詞。"));
 $("copyEx").addEventListener("click",()=>copy(exText(st.now),"複製好了，貼到 Exclude Styles 那一格。"));
 $("slots").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset,x=st.now;
@@ -374,9 +385,9 @@ const parse=t=>t.split(/(?=曲風\s*[:：])/).filter(p=>/^曲風/.test(p)).map(p
  const b=num("速度");
  return{s:find(S,g("曲風")),m:find(M,g("心情")),i:[...new Set(g("樂器").split(/[、,，＋+]/).map(a=>find(I,a)).filter(Boolean))].slice(0,3),v:find(V,g("歌聲")),b:Number.isFinite(b)?Math.max(50,Math.min(170,Math.round(b))):90,e:five(num("熱鬧")),l:five(num("明亮")),...Object.fromEntries(Object.keys(X).map(k=>[k,find(X[k],g(XN[k]))||""]))}}).filter(okSong).slice(0,8);
 $("read").addEventListener("click",()=>{ideas=parse($("back").value.replace(/\*/g,""));
- $("got").innerHTML=ideas.map((x,j)=>`<button type="button" data-g="${j}" style="text-align:start;border-radius:16px;width:100%">${zh(x)}</button>`).join("");
- $("gmsg").textContent=ideas.length?`讀到 ${ideas.length} 個建議，點一個就能帶到「自己調」。`:"讀不到建議。請把 AI 的回答整段貼上來，或請它「照原本的格式，一個組合一行」再寫一次。"});
-$("got").addEventListener("click",e=>{const g=e.target.dataset.g;if(g==null)return;const f=ideas[g];st.now={...f,k:st.now.k||"",i:[...f.i]};st.tab="b";changed();$("tabs").scrollIntoView({block:"start"})});
+ $("got").innerHTML=ideas.map((x,j)=>`<div class="idea"><p><b>建議 ${j+1}</b>：${zh(x)}</p><button type="button" class="main" data-g="${j}">帶到自己調</button></div>`).join("");
+ $("gmsg").textContent=ideas.length?`讀到 ${ideas.length} 個建議。喜歡哪一個，就按它的「帶到自己調」。曲風、樂器和歌聲會自動選好，畫面會跳到「自己調」，最下面就是要貼進 Suno 的指令。`:"讀不到建議。請把 AI 的回答整段貼上來，或請它「照原本的格式，一個組合一行」再寫一次。"});
+$("got").addEventListener("click",e=>{const g=e.target.closest("[data-g]")?.dataset.g;if(g==null)return;const f=ideas[g];st.now={...f,k:st.now.k||"",i:[...f.i]};st.tab="b";changed();$("tabs").scrollIntoView({block:"start"})});
 // 聽哼唱：找出音高、每個音的長短、速度和調
 const hear=(raw,rate)=>{
  const D=Math.max(1,Math.floor(rate/11000)),sr=rate/D,n=Math.floor(raw.length/D),a=new Float32Array(n);
@@ -514,7 +525,7 @@ $("cpjp").addEventListener("click",async()=>{if(!H)return;await hcopy($("cpjp"),
 const midi=h=>{const v=n=>{const o=[n&127];while(n>>=7)o.unshift(n&127|128);return o},ev=[];for(const n of h.notes){ev.push([Math.round(n.at*480),1,n.m]);ev.push([Math.round((n.at+n.len)*480)-10,0,n.m])}ev.sort((a,b)=>a[0]-b[0]||a[1]-b[1]);
  const u=Math.round(6e7/h.bpm),t=[0,255,81,3,u>>16&255,u>>8&255,u&255,0,255,88,4,4,2,24,8,0,192,0];let p=0;for(const [a,on,m] of ev){t.push(...v(Math.max(0,a-p)),on?144:128,m,on?90:0);p=Math.max(p,a)}t.push(0,255,47,0);const L=t.length;
  return new Uint8Array([77,84,104,100,0,0,0,6,0,0,0,1,1,224,77,84,114,107,L>>>24,L>>16&255,L>>8&255,L&255,...t])};
-$("mid").addEventListener("click",async()=>{if(!H)return;os("準備檔案中…");if(!window.claude?.use){const a=document.createElement("a"),u=URL.createObjectURL(new Blob([midi(H)],{type:"audio/midi"}));a.href=u;a.download="我哼的歌.mid";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);os("存好了，可以放進 GarageBand 或 Suno 的工作室。");return}try{const d=await Promise.race([window.claude?.use?.("downloads"),new Promise(r=>setTimeout(()=>r(null),8000))]);if(!d)throw 0;await d.save({filename:"我哼的歌.mid",data:new Blob([midi(H)],{type:"audio/midi"})});os("存好了，可以放進 GarageBand 或 Suno 的工作室。")}catch(e){os("這裡存不了檔案。可以先按「複製簡譜」，或改用 Safari 或電腦打開再存。")}});
+$("mid").addEventListener("click",async()=>{if(!H)return;os("準備檔案中…");if(!window.claude?.use){const a=document.createElement("a"),u=URL.createObjectURL(new Blob([midi(H)],{type:"audio/midi"}));a.href=u;a.download="我哼的歌.mid";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);os("存好了！用電腦打開 Suno 的「Create」，選「Simple」，就能上傳這個 MIDI 檔。也可以放進 GarageBand。");return}try{const d=await Promise.race([window.claude?.use?.("downloads"),new Promise(r=>setTimeout(()=>r(null),8000))]);if(!d)throw 0;await d.save({filename:"我哼的歌.mid",data:new Blob([midi(H)],{type:"audio/midi"})});os("存好了！用電腦打開 Suno 的「Create」，選「Simple」，就能上傳這個 MIDI 檔。也可以放進 GarageBand。")}catch(e){os("這裡存不了檔案。可以先按「複製簡譜」，或改用 Safari 或電腦打開再存。")}});
 const start=d=>{if(d)load(d);else{try{load(JSON.parse(localStorage.getItem(KEY)))}catch(e){}}paint()};
 start();
 window.claude?.hot?.ready?.(d=>{if(d&&d.now)start(d)});
