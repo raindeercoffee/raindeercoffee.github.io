@@ -48,6 +48,10 @@ button.main{background:var(--hot);color:var(--onhot);border-color:var(--hot)}
 #tabs button{min-height:52px;font-size:18px;padding:8px 6px}
 #tabs [aria-selected=true]{background:var(--hot);color:var(--onhot);border-color:var(--hot)}
 [hidden]{display:none!important}
+#jin{width:100%;margin-top:6px;font:inherit;font-size:17px;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
+.pair2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}.pair2 label{display:block}
+#jbpm{width:100%;min-height:50px;margin-top:4px;padding:8px 14px;font:600 19px "Noto Serif TC","Songti TC",serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:14px}
+.onebox{margin-top:10px}.onebox label{display:block;color:var(--soft)}
 .top{position:relative;padding-right:118px;min-height:118px}.top .bouquet{position:absolute;right:-4px;top:-14px;width:124px;height:124px;pointer-events:none}
 #tabs .tf{width:16px;height:16px;vertical-align:-2px;margin-inline-end:5px;opacity:.85}
 #hum,#card,#hand{position:relative;margin-top:30px!important}#hum::before,#card::before,#hand::before{content:"";position:absolute;right:16px;top:-24px;width:80px;height:40px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2080%2040%22%3E%3Cpath%20d%3D%22M4%2038%20Q30%2030%2052%2012%22%20stroke%3D%22%233d6b48%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22/%3E%3Cellipse%20cx%3D%2220%22%20cy%3D%2230%22%20rx%3D%228%22%20ry%3D%223.5%22%20transform%3D%22rotate%28-25%2020%2030%29%22%20fill%3D%22%237fa36b%22/%3E%3Cellipse%20cx%3D%2234%22%20cy%3D%2224%22%20rx%3D%228%22%20ry%3D%223.5%22%20transform%3D%22rotate%28-45%2034%2024%29%22%20fill%3D%22%233d6b48%22/%3E%3Cellipse%20cx%3D%2244%22%20cy%3D%2216%22%20rx%3D%227%22%20ry%3D%223%22%20transform%3D%22rotate%28-50%2044%2016%29%22%20fill%3D%22%237fa36b%22/%3E%3Ccircle%20cx%3D%2261.7%22%20cy%3D%2212.0%22%20r%3D%224.5%22%20fill%3D%22%23f3c2b8%22/%3E%3Ccircle%20cx%3D%2257.8%22%20cy%3D%2217.4%22%20r%3D%224.5%22%20fill%3D%22%23f3c2b8%22/%3E%3Ccircle%20cx%3D%2251.4%22%20cy%3D%2215.4%22%20r%3D%224.5%22%20fill%3D%22%23f3c2b8%22/%3E%3Ccircle%20cx%3D%2251.4%22%20cy%3D%228.6%22%20r%3D%224.5%22%20fill%3D%22%23f3c2b8%22/%3E%3Ccircle%20cx%3D%2257.8%22%20cy%3D%226.6%22%20r%3D%224.5%22%20fill%3D%22%23f3c2b8%22/%3E%3Ccircle%20cx%3D%2256%22%20cy%3D%2212%22%20r%3D%223.3%22%20fill%3D%22%23e2a64a%22/%3E%3Ccircle%20cx%3D%2274.5%22%20cy%3D%2225.6%22%20r%3D%223.8%22%20fill%3D%22%23c9c3e6%22/%3E%3Ccircle%20cx%3D%2269.8%22%20cy%3D%2228.7%22%20r%3D%223.8%22%20fill%3D%22%23c9c3e6%22/%3E%3Ccircle%20cx%3D%2265.4%22%20cy%3D%2225.3%22%20r%3D%223.8%22%20fill%3D%22%23c9c3e6%22/%3E%3Ccircle%20cx%3D%2267.3%22%20cy%3D%2220.1%22%20r%3D%223.8%22%20fill%3D%22%23c9c3e6%22/%3E%3Ccircle%20cx%3D%2272.9%22%20cy%3D%2220.3%22%20r%3D%223.8%22%20fill%3D%22%23c9c3e6%22/%3E%3Ccircle%20cx%3D%2270%22%20cy%3D%2224%22%20r%3D%222.8%22%20fill%3D%22%23e2a64a%22/%3E%3C/svg%3E") no-repeat center/contain;pointer-events:none}
@@ -90,9 +94,18 @@ button.main{background:var(--hot);color:var(--onhot);border-color:var(--hot)}
 <p class="soft" style="margin-top:14px">或是上傳錄好的檔案，手機的「語音備忘錄」也可以：</p>
 <input type="file" id="up" accept="audio/*,video/*,.m4a,.mp3,.wav,.aac,.caf" aria-label="上傳哼唱的錄音">
 <p class="soft" style="margin-top:10px">哼十到三十秒，用「噠噠噠」來唱最準。一個人唱，旁邊不要放音樂。</p>
+<h2 style="font-size:20px;margin-top:26px">或是貼上你自己寫的簡譜</h2>
+<label for="jin" class="soft" style="display:block">把簡譜打在這裡：</label>
+<textarea id="jin" rows="3" placeholder="3 1 7, 5, 3 2 7, 6, 5, 6, 7, 1 2 5 3"></textarea>
+<p class="soft guide">怎麼寫：<br>數字之間空一格，一個數字唱一拍。0 是休息一拍。<br>低八度：數字後面加逗號，例如「5,」。再低一個八度就加兩個「5,,」。<br>高八度：數字後面加一撇，例如「1'」。<br>拉長一拍：後面加「-」，例如「3 -」。半拍：後面加底線，例如「5_」。<br>升半音：前面加「#」，例如「#4」。<br>範例（《情人》第一句）：3 1 7, 5, 3 2 7, 6, 5, 6, 7, 1 2 5 3</p>
+<div class="pair2"><div><label for="jone" class="soft">1＝</label><select id="jone"></select></div><div><label for="jbpm" class="soft">速度（一分鐘幾拍）</label><input id="jbpm" type="number" inputmode="numeric" min="40" max="200" value="90"></div></div>
+<div class="row"><button type="button" class="main" id="jgo">轉成簡譜</button></div>
+<p class="soft guide">按了之後，下面會出現簡譜，一樣可以彈給你聽、調快慢高低、定案、存成 MIDI。</p>
 <p id="hmsg" role="status"></p>
 <div id="res" hidden>
 <p id="bpm"></p><p class="soft" id="bcnt"></p><p id="keyl" style="margin-top:10px"></p>
+<div class="onebox"><label for="onek">1 是哪個音</label><select id="onek"></select></div>
+<p class="soft guide">同一段旋律，可以把不同的音當成「1」來寫，數字就會整排換掉。如果跟你平常寫的差一截，換這裡就好，聲音不會變。標「很合」的那幾個都寫得通。</p>
 <p id="jp" aria-label="你哼的簡譜"></p>
 <div class="row"><button type="button" class="main" id="play">彈給我聽</button></div>
 <div class="row"><button type="button" id="less">調慢</button><button type="button" id="more">調快</button><button type="button" id="kdn">調低</button><button type="button" id="kup">調高</button></div>
@@ -458,15 +471,18 @@ let H=null,AC=null,mr=null,playing=[],segs=[],taken=0,gen=0,pend=Promise.resolve
 const ac=()=>{AC=AC||new(window.AudioContext||window.webkitAudioContext)();AC.resume?.();return AC};
 const okHum=h=>h&&Array.isArray(h.notes)&&h.notes.length>3&&h.notes.length<900&&h.bpm>20&&h.bpm<400&&h.key>=0&&h.key<12&&h.notes.every(n=>[n.m,n.at,n.len].every(Number.isFinite));
 // 簡譜：小調用 6 當主音
-const jian=h=>{const r=(h.minor?h.key+3:h.key)%12,ms=h.notes.map(n=>n.m).sort((a,b)=>a-b),mid=ms[ms.length>>1],base=r+12*Math.floor((mid-r)/12),D=["1","#1","2","#2","3","4","#4","5","#5","6","#6","7"],out=[];
+const oneOf=h=>Number.isInteger(h.one)&&h.one>=0&&h.one<12?h.one:(h.minor?h.key+3:h.key)%12;
+const jian=h=>{const r=oneOf(h),ms=h.notes.map(n=>n.m).sort((a,b)=>a-b),mid=ms[ms.length>>1],base=Number.isFinite(h.base)&&((h.base-r)%12+12)%12===0?h.base:r+12*Math.floor((mid-r)/12),D=["1","#1","2","#2","3","4","#4","5","#5","6","#6","7"],out=[];
  let pos=0,nb=4;const bar=()=>{while(pos>nb-.01){const k=out.length&&out[out.length-1].t;if(k!=="|")out.push({t:"|"});nb+=4}};
  for(const n of h.notes){while(n.at-pos>.4){const g=Math.min(1,n.at-pos);out.push({t:"0",u:g<1});pos+=g;bar()}
   const o=Math.floor((n.m-base)/12);let left=n.len;const f=left<1?left:1;out.push({t:D[((n.m-base)%12+12)%12],o,u:f<1});pos=n.at+f;left-=f;
   if(left>=.5&&left<1){out.push({t:"·"});pos+=.5;left=0}bar();while(left>=1){out.push({t:"－"});pos+=1;left-=1;bar()}if(left>=.5){out.push({t:"·"});pos+=.5;bar()}}
  return out};
-const jtext=h=>`1＝${KN[(h.minor?h.key+3:h.key)%12]}，速度 ${Math.round(h.bpm)}，四拍一小節\n`+jian(h).map(x=>x.t==="|"?"｜":(x.o>0?"高":x.o<0?"低":"")+x.t+(x.u?"_":"")).join(" ");
+const jtext=h=>`1＝${KN[oneOf(h)]}，速度 ${Math.round(h.bpm)}，四拍一小節\n`+jian(h).map(x=>x.t==="|"?"｜":(x.o>0?"高":x.o<0?"低":"")+x.t+(x.u?"_":"")).join(" ");
 const showHum=()=>{$("res").hidden=!H;deck();if(!H){$("omsg").textContent="";$("amsg").textContent="";$("hfall").hidden=true;return}$("out").hidden=!H.done;const b=Math.round(H.bpm);$("bpm").textContent=`你的歌：一分鐘 ${b} 拍，${speed(b)}`;$("bcnt").textContent=count({b,s:""});
- $("keyl").textContent="調："+kz(KN[H.key]+(H.minor?" minor":" major"))+(H.minor?"，聽起來比較憂傷。":"，聽起來比較明亮。");
+ $("keyl").textContent=Number.isInteger(H.one)?`1＝${KN[oneOf(H)]}（照你選的）`:"調："+kz(KN[H.key]+(H.minor?" minor":" major"))+(H.minor?"，聽起來比較憂傷。":"，聽起來比較明亮。")+`簡譜的 1＝${KN[oneOf(H)]}。`;
+ {const MJ=[0,2,4,5,7,9,11],fit=KN.map((_,c)=>H.notes.reduce((a,n)=>a+(MJ.includes(((n.m-c)%12+12)%12)?n.len:0),0)),top=Math.max(...fit);
+  $("onek").innerHTML=KN.map((k,c)=>`<option value="${c}">1＝${k}${fit[c]>=top*.97?"（很合）":""}</option>`).join("");$("onek").value=String(oneOf(H))}
  $("jp").innerHTML=jian(H).map(x=>x.t==="|"?"<i>｜</i>":`<span class="${x.o>0?"hi":x.o<0?"lo":""} ${x.u?"u":""}">${x.t}</span>`).join("")};
 const hs=t=>{$("hmsg").textContent=t};
 const decode=async buf=>{const au=await new Promise((y,n)=>{const p=ac().decodeAudioData(buf,y,n);p?.then?.(y,n)});const m=new Float32Array(au.length);for(let c=0;c<au.numberOfChannels;c++){const d=au.getChannelData(c);for(let i=0;i<au.length;i++)m[i]+=d[i]/au.numberOfChannels}return{m,rate:au.sampleRate}};
@@ -518,8 +534,19 @@ const tweak=(f,t)=>{if(!H)return;stopPlay();$("play").textContent="彈給我聽"
 const lowest=h=>Math.min(...h.notes.map(n=>n.m)),highest=h=>Math.max(...h.notes.map(n=>n.m));
 $("less").addEventListener("click",()=>tweak(h=>h.bpm<=45?(hs("已經最慢了。"),null):{...h,bpm:Math.max(40,Math.round(h.bpm)-5)},h=>`調慢了，現在一分鐘 ${Math.round(h.bpm)} 拍。按「彈給我聽」聽聽看。`));
 $("more").addEventListener("click",()=>tweak(h=>h.bpm>=195?(hs("已經最快了。"),null):{...h,bpm:Math.min(200,Math.round(h.bpm)+5)},h=>`調快了，現在一分鐘 ${Math.round(h.bpm)} 拍。按「彈給我聽」聽聽看。`));
-$("kdn").addEventListener("click",()=>tweak(h=>lowest(h)<=30?(hs("已經最低了。"),null):{...h,key:(h.key+11)%12,notes:h.notes.map(n=>({...n,m:n.m-1}))},h=>`調低半個音，現在是 ${keyName(h)}。簡譜的數字不變，彈出來會低一點。`));
-$("kup").addEventListener("click",()=>tweak(h=>highest(h)>=96?(hs("已經最高了。"),null):{...h,key:(h.key+1)%12,notes:h.notes.map(n=>({...n,m:n.m+1}))},h=>`調高半個音，現在是 ${keyName(h)}。簡譜的數字不變，彈出來會高一點。`));
+$("kdn").addEventListener("click",()=>tweak(h=>lowest(h)<=30?(hs("已經最低了。"),null):{...h,key:(h.key+11)%12,one:Number.isInteger(h.one)?(h.one+11)%12:h.one,base:Number.isFinite(h.base)?h.base-1:h.base,notes:h.notes.map(n=>({...n,m:n.m-1}))},h=>`調低半個音，現在是 ${keyName(h)}。簡譜的數字不變，彈出來會低一點。`));
+$("kup").addEventListener("click",()=>tweak(h=>highest(h)>=96?(hs("已經最高了。"),null):{...h,key:(h.key+1)%12,one:Number.isInteger(h.one)?(h.one+1)%12:h.one,base:Number.isFinite(h.base)?h.base+1:h.base,notes:h.notes.map(n=>({...n,m:n.m+1}))},h=>`調高半個音，現在是 ${keyName(h)}。簡譜的數字不變，彈出來會高一點。`));
+$("onek").addEventListener("change",()=>{if(!H)return;H={...H,one:+$("onek").value,base:undefined};st.hum=H;save();hs(`改成 1＝${KN[H.one]}，數字換了，聲音一樣。`)});
+$("jone").innerHTML=KN.map((k,c)=>`<option value="${c}">${k}</option>`).join("");
+const parseJian=(t,one)=>{t=t.replace(/[，、]/g,",").replace(/[＃♯]/g,"#").replace(/[♭]/g,"b").replace(/[’‘`´′]/g,"'").replace(/[－—–ー一]/g,"-").replace(/＿/g,"_").replace(/[０-９]/g,c=>String.fromCharCode(c.charCodeAt(0)-65248));
+ const base=one<=5?60+one:48+one,DG=[0,2,4,5,7,9,11],list=[];let acc=0,cur=null;
+ for(const c of t){if(c==="#")acc=1;else if(c==="b")acc=-1;else if(c>="0"&&c<="7"){cur={d:+c,acc,o:0,len:1};list.push(cur);acc=0}
+  else if(!cur)continue;else if(c===",")cur.o--;else if(c==="'")cur.o++;else if(c==="_")cur.len/=2;else if(c==="-")cur.len+=1;else if(c==="."||c==="·")cur.len*=1.5}
+ let at=0;const notes=[];for(const x of list){if(x.d)notes.push({m:Math.max(24,Math.min(108,base+DG[x.d-1]+12*x.o+x.acc)),at,len:x.len});at+=x.len}return{notes,base}};
+$("jgo").addEventListener("click",()=>{const one=+$("jone").value,bpm=Math.max(40,Math.min(200,+$("jbpm").value||90)),r=parseJian($("jin").value,one);
+ if(r.notes.length<4){hs("至少要打 4 個音喔。數字之間空一格，例如：3 1 7, 5, 3 2");return}
+ if(recording())return;gen++;segs=[];taken=0;stopPlay();$("play").textContent="彈給我聽";clip=null;$("hsh").hidden=true;
+ H={notes:r.notes,bpm,key:one,minor:false,one,base:r.base,done:false};st.hum=H;save();hs(`讀到 ${r.notes.length} 個音！可以按「彈給我聽」聽聽看。`);$("res").scrollIntoView({block:"start",behavior:"smooth"})});
 $("done").addEventListener("click",()=>{if(!H)return;stopPlay();$("play").textContent="彈給我聽";H={...H,done:true};st.hum=H;save();hs("定案了！");os("定案了！下面可以放進你的歌、存成 MIDI、複製簡譜，或貼給你的 AI。");$("out").scrollIntoView({block:"start",behavior:"smooth"})});
 $("use").addEventListener("click",()=>{if(!H)return;const x=st.now;x.b=Math.max(50,Math.min(170,Math.round(H.bpm)));x.k=KN[H.key]+(H.minor?" minor":" major");st.lock.b=true;st.tab="a";changed();say("速度和調已經換成你的歌。按「抽一張」，幫它找曲風。");$("tabs").scrollIntoView({block:"start"})});
 let clip=null;
