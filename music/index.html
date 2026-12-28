@@ -45,6 +45,11 @@ button.main{background:var(--hot);color:var(--onhot);border-color:var(--hot)}
 #tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:20px}
 #tabs button{min-height:52px;font-size:18px;padding:8px 6px}
 #tabs [aria-selected=true]{background:var(--hot);color:var(--onhot);border-color:var(--hot)}
+#tabs [aria-selected=true]{font-weight:700;box-shadow:0 4px 0 -1px var(--tc)}
+#tabH{--tc:#fea583}#tabA{--tc:#ffc77b}#tabB{--tc:#9acdd9}
+#tabs #tabH[aria-selected=true],#tabs #tabA[aria-selected=true],#tabs #tabB[aria-selected=true]{background:var(--tc);border-color:var(--tc);color:#3d2c25}
+#hum{--tc:#fea583;--tint:light-dark(#fff4ee,var(--card))}#card{--tc:#ffc77b;--tint:light-dark(#fff8ea,var(--card))}#hand{--tc:#9acdd9;--tint:light-dark(#eef8fb,var(--card))}
+#hum,#card,#hand{background:var(--tint)!important;border:2px solid var(--tc);border-top-width:10px;margin-top:12px!important}
 [hidden]{display:none!important}
 .guide{margin-top:10px;font-size:15px;line-height:1.7}
 .idea{width:100%;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--sun);border-radius:16px;padding:12px 16px}
