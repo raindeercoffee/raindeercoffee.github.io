@@ -11,7 +11,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fbe9ee,#2a1a26);--bg2:light-dark(#ece2f5,#352640);--card:light-dark(#fffcfc,#3b2837);--ink:light-dark(#4a2c3d,#fbe9f0);--soft:light-dark(#80596d,#d8b5c6);--hot:light-dark(#a63d68,#f5a3c0);--onhot:light-dark(#fff,#2a1a26);--line:light-dark(#e3c3d0,#6a4a5e);--keep:light-dark(#f8d5e0,#6d3f57)}
+:root{color-scheme:light dark;--bg:light-dark(#e9e6f3,#1f2433);--bg2:light-dark(#f6f1ea,#1b3436);--card:light-dark(#fdfaf4,#2a3044);--ink:light-dark(#1f4a48,#f3eee6);--soft:light-dark(#5a5578,#c6c3de);--hot:light-dark(#6a5a9c,#b9a9e8);--onhot:light-dark(#fff,#1f2433);--line:light-dark(#d3cfe3,#4a5070);--keep:light-dark(#f3d9cf,#6b4f57);--leaf:light-dark(#3d6b48,#a3cf9f);--sun:light-dark(#e2a64a,#e2b56a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:linear-gradient(var(--bg),var(--bg2)) fixed,var(--bg);color:var(--ink);font:16px/1.65 "PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
@@ -33,12 +33,12 @@ button.main{background:var(--hot);color:var(--onhot);border-color:var(--hot)}
 <p class="soft">你只要會哼、會唱，其他的交給它。</p>
 
 <style>
-#card{background:var(--card);border-radius:22px;padding:8px 18px 18px;margin-top:20px;box-shadow:0 12px 34px rgb(150 80 115/.14)}
+#card{background:var(--card);border-radius:22px;padding:8px 18px 18px;margin-top:20px;box-shadow:0 12px 34px rgb(90 85 140/.16)}
 .slot{display:grid;grid-template-columns:3.2em minmax(0,1fr) auto;align-items:center;gap:8px;border-bottom:1px solid var(--line)}
 .slot>span{color:var(--soft)}
 .val{border:0;background:none;text-align:start;font-size:21px;padding:12px 4px;border-radius:8px}
 .lock{padding:4px 14px;font-size:15px}
-.lock[aria-pressed=true]{background:var(--keep);border-color:var(--keep)}
+.lock[aria-pressed=true]{background:var(--keep);border-color:var(--sun)}
 #card .row button{flex:1 1 130px}
 </style>
 <style>
@@ -47,23 +47,23 @@ button.main{background:var(--hot);color:var(--onhot);border-color:var(--hot)}
 #tabs [aria-selected=true]{background:var(--hot);color:var(--onhot);border-color:var(--hot)}
 [hidden]{display:none!important}
 .guide{margin-top:10px;font-size:15px;line-height:1.7}
-.idea{width:100%;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 16px}
+.idea{width:100%;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--sun);border-radius:16px;padding:12px 16px}
 .idea p{margin-bottom:10px}
 </style>
 <div id="tabs" role="tablist"><button type="button" role="tab" id="tabH" aria-controls="hum" aria-selected="false">哼歌</button><button type="button" role="tab" id="tabA" aria-controls="card" aria-selected="true">抽籤</button><button type="button" role="tab" id="tabB" aria-controls="hand" aria-selected="false">自己調</button></div>
 <style>
-#hum{background:var(--card);border-radius:22px;padding:22px 18px;margin-top:20px;box-shadow:0 12px 34px rgb(150 80 115/.14)}
+#hum{background:var(--card);border-radius:22px;padding:22px 18px;margin-top:20px;box-shadow:0 12px 34px rgb(90 85 140/.16)}
 .deck{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
 .deck button{min-height:88px;border-radius:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:8px 4px;font-size:16px}
 .deck button:disabled{opacity:.38;cursor:default}
 .deck svg{width:32px;height:32px}
-#rec svg circle{fill:#d93a56}
-#rec.on{background:#c62f4b;border-color:#c62f4b;color:#fff}#rec.on svg circle{fill:#fff}
+#rec svg circle{fill:#c8433f}
+#rec.on{background:#c8433f;border-color:#c8433f;color:#fff}#rec.on svg circle{fill:#fff}
 #rec.on:disabled{opacity:1}
 #up{display:block;width:100%;margin-top:10px;font:inherit;font-size:16px;padding:12px;border:1px dashed var(--line);border-radius:18px}
 #up::file-selector-button{font:inherit;color:var(--ink);background:var(--keep);border:0;border-radius:18px;padding:9px 16px;margin-inline-end:10px}
 #hmsg{min-height:1.7em;margin-top:12px}
-#hum .note{margin-top:8px;font-weight:600;color:var(--hot)}#hum .note:empty{display:none}
+#hum .note{margin-top:8px;font-weight:600;color:var(--leaf)}#hum .note:empty{display:none}
 #hfall{width:100%;height:160px;margin-top:10px;font:inherit;font-size:16px;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
 #bpm{font:600 26px/1.35 "Noto Serif TC","Songti TC",serif}
 #jp{font-size:23px;line-height:2.3;margin:14px 0;letter-spacing:.02em}
@@ -112,10 +112,10 @@ button.main{background:var(--hot);color:var(--onhot);border-color:var(--hot)}
 </section>
 
 <style>
-#hand{background:var(--card);border-radius:22px;padding:18px;margin-top:20px;box-shadow:0 12px 34px rgb(150 80 115/.14)}
+#hand{background:var(--card);border-radius:22px;padding:18px;margin-top:20px;box-shadow:0 12px 34px rgb(90 85 140/.16)}
 #hand label{display:block;color:var(--soft);margin-top:14px}
 #hand label:first-child{margin-top:0}
-select{appearance:none;-webkit-appearance:none;width:100%;min-height:50px;margin-top:4px;padding:8px 40px 8px 16px;font:600 19px "Noto Serif TC","Songti TC",serif;color:var(--ink);background:var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%23a9708a' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 16px center;border:1px solid var(--line);border-radius:14px}
+select{appearance:none;-webkit-appearance:none;width:100%;min-height:50px;margin-top:4px;padding:8px 40px 8px 16px;font:600 19px "Noto Serif TC","Songti TC",serif;color:var(--ink);background:var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%236a5a9c' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 16px center;border:1px solid var(--line);border-radius:14px}
 .pair{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:8px}.pair select[hidden]{display:none}
 .sl{margin-top:22px}
 .sl b{display:block;text-align:center;font:600 19px "Noto Serif TC","Songti TC",serif}
