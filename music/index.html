@@ -50,8 +50,13 @@ button.main{background:var(--hot);color:var(--onhot);border-color:var(--hot)}
 <div id="tabs" role="tablist"><button type="button" role="tab" id="tabH" aria-controls="hum" aria-selected="false">哼歌</button><button type="button" role="tab" id="tabA" aria-controls="card" aria-selected="true">抽籤</button><button type="button" role="tab" id="tabB" aria-controls="hand" aria-selected="false">自己調</button></div>
 <style>
 #hum{background:var(--card);border-radius:22px;padding:22px 18px;margin-top:20px;box-shadow:0 12px 34px rgb(150 80 115/.14)}
-#rec{width:100%;min-height:120px;border-radius:26px;font:600 23px "Noto Serif TC","Songti TC",serif}
-#rec.on{background:#c62f4b;border-color:#c62f4b;color:#fff}
+.deck{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.deck button{min-height:88px;border-radius:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:8px 4px;font-size:16px}
+.deck button:disabled{opacity:.38;cursor:default}
+.deck svg{width:32px;height:32px}
+#rec svg circle{fill:#d93a56}
+#rec.on{background:#c62f4b;border-color:#c62f4b;color:#fff}#rec.on svg circle{fill:#fff}
+#rec.on:disabled{opacity:1}
 #up{display:block;width:100%;margin-top:10px;font:inherit;font-size:16px;padding:12px;border:1px dashed var(--line);border-radius:18px}
 #up::file-selector-button{font:inherit;color:var(--ink);background:var(--keep);border:0;border-radius:18px;padding:9px 16px;margin-inline-end:10px}
 #hmsg{min-height:1.7em;margin-top:12px}
@@ -64,7 +69,13 @@ button.main{background:var(--hot);color:var(--onhot);border-color:var(--hot)}
 #jp i{font-style:normal;color:var(--line);margin:0 5px}
 </style>
 <section id="hum" role="tabpanel" aria-labelledby="tabH">
-<button type="button" id="rec">按一下，開始哼</button>
+<div class="deck" role="group" aria-label="錄音機">
+<button type="button" id="rec"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/></svg><span id="recl">錄音</span></button>
+<button type="button" id="pau" disabled><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>暫停</button>
+<button type="button" id="stp" disabled><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>停止</button>
+<button type="button" id="clr" disabled><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="4" y="5" width="16" height="2" rx="1"/><rect x="9" y="3" width="6" height="2" rx="1"/><path d="M6 8h12l-1 12a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2z"/></svg>清空</button>
+</div>
+<p class="soft" id="rtime" role="status" style="margin-top:10px">按紅點開始錄。暫停之後再按紅點，會接著往後錄。按方塊就是整首結束，開始轉簡譜。</p>
 <p class="soft" style="margin-top:14px">或是上傳錄好的檔案，手機的「語音備忘錄」也可以：</p>
 <input type="file" id="up" accept="audio/*,video/*,.m4a,.mp3,.wav,.aac,.caf" aria-label="上傳哼唱的錄音">
 <p class="soft" style="margin-top:10px">哼十到三十秒，用「噠噠噠」來唱最準。一個人唱，旁邊不要放音樂。</p>
@@ -72,13 +83,17 @@ button.main{background:var(--hot);color:var(--onhot);border-color:var(--hot)}
 <div id="res" hidden>
 <p id="bpm"></p><p class="soft" id="bcnt"></p><p id="keyl" style="margin-top:10px"></p>
 <p id="jp" aria-label="你哼的簡譜"></p>
-<div class="row"><button type="button" class="main" id="play">彈給我聽</button><button type="button" id="less">拍子太快</button><button type="button" id="more">拍子太慢</button></div>
-<p class="soft" style="margin-top:10px">聽聽看像不像你哼的。拍子怪怪的，就按太快或太慢，它會重算。</p>
+<div class="row"><button type="button" class="main" id="play">彈給我聽</button></div>
+<div class="row"><button type="button" id="less">調慢</button><button type="button" id="more">調快</button><button type="button" id="kdn">調低</button><button type="button" id="kup">調高</button></div>
+<p class="soft" style="margin-top:10px">調完按「彈給我聽」再聽一次，可以一直調、一直聽。滿意了就按「定案」。</p>
+<div class="row"><button type="button" class="main" id="done">定案</button></div>
+<div id="out" hidden>
 <div class="row"><button type="button" class="main" id="use">放進我的歌</button><button type="button" id="mid">存成 MIDI</button><button type="button" id="cpjp">複製簡譜</button></div>
 <h2 style="font-size:20px;margin-top:28px">問問你的 AI</h2>
 <p class="soft">Gemini、ChatGPT、Claude 都可以。它看得懂你哼的旋律，會照著給建議。</p>
 <div class="row"><button type="button" class="main" id="hai">複製給我的 AI</button><button type="button" id="hsh" hidden>把錄音也傳給它</button></div>
 <p class="soft" style="margin-top:8px">貼給 AI，再把它的回答整段複製，貼回下面的格子。</p>
+</div>
 </div>
 </section>
 <section id="card" role="tabpanel" aria-label="抽到的歌">
@@ -409,46 +424,73 @@ const hear=(raw,rate)=>{
 
 const KN=["C","C#","D","D#","E","F","F#","G","G#","A","A#","B"],kz=k=>k?k.replace(" major"," 大調").replace(" minor"," 小調"):"";
 $("hk").innerHTML='<option value="">不指定</option>'+["major","minor"].flatMap(m=>KN.map(k=>`<option value="${k} ${m}">${kz(k+" "+m)}</option>`)).join("");
-let H=null,AC=null,mr=null,playing=[];
+let H=null,AC=null,mr=null,playing=[],segs=[],taken=0,gen=0,pend=Promise.resolve(),ending=false;
 const ac=()=>{AC=AC||new(window.AudioContext||window.webkitAudioContext)();AC.resume?.();return AC};
 const okHum=h=>h&&Array.isArray(h.notes)&&h.notes.length>3&&h.notes.length<900&&h.bpm>20&&h.bpm<400&&h.key>=0&&h.key<12&&h.notes.every(n=>[n.m,n.at,n.len].every(Number.isFinite));
 // 簡譜：小調用 6 當主音
 const jian=h=>{const r=(h.minor?h.key+3:h.key)%12,ms=h.notes.map(n=>n.m).sort((a,b)=>a-b),mid=ms[ms.length>>1],base=r+12*Math.floor((mid-r)/12),D=["1","#1","2","#2","3","4","#4","5","#5","6","#6","7"],out=[];
- let pos=0;const bar=()=>{const k=out.length&&out[out.length-1].t;if(pos>0&&Math.abs(pos%4)<.01&&k!=="|")out.push({t:"|"})};
+ let pos=0,nb=4;const bar=()=>{while(pos>nb-.01){const k=out.length&&out[out.length-1].t;if(k!=="|")out.push({t:"|"});nb+=4}};
  for(const n of h.notes){while(n.at-pos>.4){const g=Math.min(1,n.at-pos);out.push({t:"0",u:g<1});pos+=g;bar()}
   const o=Math.floor((n.m-base)/12);let left=n.len;const f=left<1?left:1;out.push({t:D[((n.m-base)%12+12)%12],o,u:f<1});pos=n.at+f;left-=f;
   if(left>=.5&&left<1){out.push({t:"·"});pos+=.5;left=0}bar();while(left>=1){out.push({t:"－"});pos+=1;left-=1;bar()}if(left>=.5){out.push({t:"·"});pos+=.5;bar()}}
  return out};
 const jtext=h=>`1＝${KN[(h.minor?h.key+3:h.key)%12]}，速度 ${Math.round(h.bpm)}，四拍一小節\n`+jian(h).map(x=>x.t==="|"?"｜":(x.o>0?"高":x.o<0?"低":"")+x.t+(x.u?"_":"")).join(" ");
-const showHum=()=>{$("res").hidden=!H;if(!H)return;const b=Math.round(H.bpm);$("bpm").textContent=`你的歌：一分鐘 ${b} 拍，${speed(b)}`;$("bcnt").textContent=count({b,s:""});
+const showHum=()=>{$("res").hidden=!H;deck();if(!H)return;$("out").hidden=!H.done;const b=Math.round(H.bpm);$("bpm").textContent=`你的歌：一分鐘 ${b} 拍，${speed(b)}`;$("bcnt").textContent=count({b,s:""});
  $("keyl").textContent="調："+kz(KN[H.key]+(H.minor?" minor":" major"))+(H.minor?"，聽起來比較憂傷。":"，聽起來比較明亮。");
  $("jp").innerHTML=jian(H).map(x=>x.t==="|"?"<i>｜</i>":`<span class="${x.o>0?"hi":x.o<0?"lo":""} ${x.u?"u":""}">${x.t}</span>`).join("")};
 const hs=t=>{$("hmsg").textContent=t};
-const listen=async buf=>{stopPlay();hs("正在聽，等一下喔…");await new Promise(r=>setTimeout(r,60));
- let au;try{au=await new Promise((y,n)=>{const p=ac().decodeAudioData(buf,y,n);p?.then?.(y,n)})}catch(e){hs("這個檔案打不開。請換成 m4a、mp3 或 wav，再試一次。");return}
- const L=Math.min(au.length,au.sampleRate*60),m=new Float32Array(L);for(let c=0;c<au.numberOfChannels;c++){const d=au.getChannelData(c);for(let i=0;i<L;i++)m[i]+=d[i]/au.numberOfChannels}
- let r=null;try{r=hear(m,au.sampleRate)}catch(e){}
- if(!okHum(r)){hs("我沒有聽清楚。靠近手機一點，用「噠噠噠」大聲一點，至少哼十秒，再試一次。");return}
- H={notes:r.notes.map(n=>({m:n.m,at:n.at,len:n.len})),bpm:r.bpm,key:r.key,minor:r.minor};st.hum=H;save();
- hs(`聽到了 ${H.notes.length} 個音！`+(au.duration>61?"只聽了前面一分鐘。":""))};
+const decode=async buf=>{const au=await new Promise((y,n)=>{const p=ac().decodeAudioData(buf,y,n);p?.then?.(y,n)});const m=new Float32Array(au.length);for(let c=0;c<au.numberOfChannels;c++){const d=au.getChannelData(c);for(let i=0;i<au.length;i++)m[i]+=d[i]/au.numberOfChannels}return{m,rate:au.sampleRate}};
+const listenPCM=async(m,rate,long)=>{stopPlay();hs("正在聽，等一下喔…");await new Promise(r=>setTimeout(r,60));
+ let r=null;try{r=hear(m,rate)}catch(e){}
+ if(!okHum(r)){hs("我沒有聽清楚。靠近手機一點，用「噠噠噠」大聲一點，至少哼十秒，再按紅點重新錄。");return}
+ H={notes:r.notes.map(n=>({m:n.m,at:n.at,len:n.len})),bpm:r.bpm,key:r.key,minor:r.minor,done:false};st.hum=H;save();
+ hs(`聽到了 ${H.notes.length} 個音！`+(long?"只聽了前面一分鐘。":""))};
+const listen=async buf=>{let a;try{a=await decode(buf)}catch(e){hs("這個檔案打不開。請換成 m4a、mp3 或 wav，再試一次。");return}
+ await listenPCM(a.m.subarray(0,Math.min(a.m.length,a.rate*60)),a.rate,a.m.length>a.rate*61)};
 const stopPlay=()=>{for(const o of playing)try{o.stop()}catch(e){}playing=[]};
-$("rec").addEventListener("click",async()=>{
- if(mr&&mr.state==="recording"){mr.stop();return}
+// 錄音機：錄音、暫停（接著錄）、停止（整首結束才轉簡譜）、清空
+const recording=()=>!!(mr&&mr.state==="recording");
+const deck=()=>{const on=recording(),has=taken>0||on;$("rec").disabled=on;$("rec").classList.toggle("on",on);$("pau").disabled=!on;$("stp").disabled=!has;$("clr").disabled=!has&&!H;$("recl").textContent=on?"錄音中":taken?"接著錄":"錄音"};
+const rt=t=>{$("rtime").textContent=t};
+const segSec=()=>segs.reduce((a,g)=>a+g.m.length/g.rate,0);
+const wav=(m,rate)=>{const b=new DataView(new ArrayBuffer(44+m.length*2)),w=(o,t)=>{for(let i=0;i<t.length;i++)b.setUint8(o+i,t.charCodeAt(i))};
+ w(0,"RIFF");b.setUint32(4,36+m.length*2,true);w(8,"WAVEfmt ");b.setUint32(16,16,true);b.setUint16(20,1,true);b.setUint16(22,1,true);b.setUint32(24,rate,true);b.setUint32(28,rate*2,true);b.setUint16(32,2,true);b.setUint16(34,16,true);w(36,"data");b.setUint32(40,m.length*2,true);
+ for(let i=0;i<m.length;i++)b.setInt16(44+i*2,Math.max(-1,Math.min(1,m[i]))*32767,true);return new Blob([b],{type:"audio/wav"})};
+const finish=async()=>{const g0=gen;await pend;if(g0!==gen)return;const parts=segs;segs=[];taken=0;deck();
+ if(!parts.length){rt("剛剛沒有錄到聲音，按紅點再錄一次。");return}
+ const rate=parts[0].rate,gap=Math.round(rate*.2);let n=0;for(const g of parts)n+=g.m.length+gap;const m=new Float32Array(n);let o=0;for(const g of parts){m.set(g.m,o);o+=g.m.length+gap}
+ rt("這首錄好了。按紅點就是錄新的一首。");setClip(wav(m,rate),"我哼的歌.wav");
+ await listenPCM(m.subarray(0,Math.min(m.length,rate*60)),rate,m.length>rate*61);deck()};
+$("rec").addEventListener("click",async()=>{if(recording())return;
  let sm;try{ac();sm=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:true}})}
  catch(e){hs(window.claude?.use?"這裡不能直接錄音，請用下面的上傳。":"沒有拿到麥克風。跳出詢問時請按「允許」。如果是從 LINE 裡面點開的，請改用 Safari 或 Chrome 打開，或用下面的上傳。");return}
- stopPlay();const bits=[];mr=new MediaRecorder(sm);const t0=Date.now();
- const tick=setInterval(()=>{const n=Math.floor((Date.now()-t0)/1000);$("rec").textContent=`正在聽 ${n} 秒，哼完按一下`;if(n>=60&&mr.state==="recording")mr.stop()},250);
- mr.ondataavailable=e=>e.data.size&&bits.push(e.data);
- mr.onstop=async()=>{clearInterval(tick);sm.getTracks().forEach(t=>t.stop());$("rec").classList.remove("on");$("rec").textContent="按一下，重新哼";const bl=new Blob(bits,{type:mr.mimeType});setClip(bl,"我哼的歌."+(/mp4|aac/.test(mr.mimeType)?"m4a":"webm"));listen(await bl.arrayBuffer())};
- mr.start(500);$("rec").classList.add("on");$("rec").textContent="正在聽 0 秒，哼完按一下";hs("")});
-$("up").addEventListener("change",async e=>{const f=e.target.files[0];if(!f)return;ac();if(f.size>1.5e8){hs("檔案太大了，請剪到一分鐘以內。");return}setClip(f,f.name);listen(await f.arrayBuffer())});
+ stopPlay();$("play").textContent="彈給我聽";
+ if(!taken){gen++;segs=[];H=null;st.hum=null;clip=null;$("hsh").hidden=true;save()}
+ const bits=[],me=new MediaRecorder(sm),g0=gen,t0=Date.now(),before=segSec();mr=me;taken++;
+ const sec=()=>Math.floor(before+(Date.now()-t0)/1000);
+ const tick=setInterval(()=>{rt(`正在錄，已經 ${sec()} 秒`);if(sec()>=60&&me.state==="recording"){ending=true;me.stop()}},250);
+ me.ondataavailable=e=>e.data.size&&bits.push(e.data);
+ me.onstop=()=>{clearInterval(tick);sm.getTracks().forEach(t=>t.stop());const fin=ending;ending=false;
+  pend=pend.then(async()=>{if(g0!==gen)return;try{const a=await decode(await new Blob(bits,{type:me.mimeType}).arrayBuffer());if(g0===gen)segs.push(a)}catch(e){if(g0===gen)hs("這一段沒有錄好，可以再按紅點補錄。")}});
+  deck();if(g0!==gen)return;if(fin)finish();else rt(`暫停了，已經錄 ${sec()} 秒。按紅點接著錄，按方塊就是整首結束。`)};
+ me.start(500);deck();rt("正在錄，已經 0 秒");hs("")});
+$("pau").addEventListener("click",()=>{if(recording()){ending=false;mr.stop()}});
+$("stp").addEventListener("click",()=>{if(recording()){ending=true;mr.stop()}else if(taken)finish()});
+$("clr").addEventListener("click",()=>{gen++;segs=[];taken=0;if(recording()){ending=false;mr.stop()}stopPlay();$("play").textContent="彈給我聽";H=null;st.hum=null;clip=null;$("hsh").hidden=true;$("up").value="";save();hs("");rt("清空了。按紅點重新錄一首。")});
+$("up").addEventListener("change",async e=>{const f=e.target.files[0];if(!f)return;if(recording())return;gen++;segs=[];taken=0;deck();ac();if(f.size>1.5e8){hs("檔案太大了，請剪到一分鐘以內。");return}setClip(f,f.name);listen(await f.arrayBuffer())});
 $("play").addEventListener("click",()=>{if(!H)return;if(playing.length){stopPlay();$("play").textContent="彈給我聽";return}
  const c=ac(),t0=c.currentTime+.15,T=60/H.bpm;const tone=(f,t,l,g,ty)=>{const o=c.createOscillator(),v=c.createGain();o.type=ty;o.frequency.value=f;v.gain.setValueAtTime(0,t);v.gain.linearRampToValueAtTime(g,t+.012);v.gain.exponentialRampToValueAtTime(.001,t+l);o.connect(v);v.connect(c.destination);o.start(t);o.stop(t+l+.03);playing.push(o);return o};
- let end=0;for(const n of H.notes){const f=440*2**((n.m+(n.m<57?12:0)-69)/12),l=Math.max(.25,n.len*T*1.05);tone(f,t0+n.at*T,l,.3,"triangle");tone(f*2,t0+n.at*T,l*.6,.06,"sine");end=Math.max(end,n.at+n.len)}
+ const ms=H.notes.map(n=>n.m).sort((a,b)=>a-b),oc=12*Math.max(0,Math.ceil((60-ms[ms.length>>1])/12));let end=0;for(const n of H.notes){const f=440*2**((n.m+oc-69)/12),l=Math.max(.25,n.len*T*1.05);tone(f,t0+n.at*T,l,.3,"triangle");tone(f*2,t0+n.at*T,l*.6,.06,"sine");end=Math.max(end,n.at+n.len)}
  let last;for(let b=0;b<=Math.ceil(end);b++)last=tone(b%4?900:1300,t0+b*T,.05,.07,"square");
  last.onended=()=>{playing=[];$("play").textContent="彈給我聽"};$("play").textContent="停下來";hs("沒聲音的話，把手機側邊的靜音關掉。")});
-const redo=k=>{if(!H||H.bpm*k<30||H.bpm*k>240)return;stopPlay();$("play").textContent="彈給我聽";H={...H,bpm:H.bpm*k,notes:H.notes.map(n=>({m:n.m,at:n.at*k,len:n.len*k}))};st.hum=H;save();hs("改好了，再聽一次看看。")};
-$("less").addEventListener("click",()=>redo(.5));$("more").addEventListener("click",()=>redo(2));
+const keyName=h=>kz(KN[h.key]+(h.minor?" minor":" major"));
+const tweak=(f,t)=>{if(!H)return;stopPlay();$("play").textContent="彈給我聽";const h=f(H);if(!h)return;H=h;st.hum=H;save();hs(t(H))};
+const lowest=h=>Math.min(...h.notes.map(n=>n.m)),highest=h=>Math.max(...h.notes.map(n=>n.m));
+$("less").addEventListener("click",()=>tweak(h=>h.bpm<=45?(hs("已經最慢了。"),null):{...h,bpm:Math.max(40,Math.round(h.bpm)-5)},h=>`調慢了，現在一分鐘 ${Math.round(h.bpm)} 拍。按「彈給我聽」聽聽看。`));
+$("more").addEventListener("click",()=>tweak(h=>h.bpm>=195?(hs("已經最快了。"),null):{...h,bpm:Math.min(200,Math.round(h.bpm)+5)},h=>`調快了，現在一分鐘 ${Math.round(h.bpm)} 拍。按「彈給我聽」聽聽看。`));
+$("kdn").addEventListener("click",()=>tweak(h=>lowest(h)<=30?(hs("已經最低了。"),null):{...h,key:(h.key+11)%12,notes:h.notes.map(n=>({...n,m:n.m-1}))},h=>`調低半個音，現在是 ${keyName(h)}。簡譜的數字不變，彈出來會低一點。`));
+$("kup").addEventListener("click",()=>tweak(h=>highest(h)>=96?(hs("已經最高了。"),null):{...h,key:(h.key+1)%12,notes:h.notes.map(n=>({...n,m:n.m+1}))},h=>`調高半個音，現在是 ${keyName(h)}。簡譜的數字不變，彈出來會高一點。`));
+$("done").addEventListener("click",()=>{if(!H)return;stopPlay();$("play").textContent="彈給我聽";H={...H,done:true};st.hum=H;save();hs("定案了！下面可以放進你的歌、存成 MIDI、複製簡譜，或貼給你的 AI。");$("out").scrollIntoView({block:"start",behavior:"smooth"})});
 $("use").addEventListener("click",()=>{if(!H)return;const x=st.now;x.b=Math.max(50,Math.min(170,Math.round(H.bpm)));x.k=KN[H.key]+(H.minor?" minor":" major");st.lock.b=true;st.tab="a";changed();say("速度和調已經換成你的歌。按「抽一張」，幫它找曲風。");$("tabs").scrollIntoView({block:"start"})});
 let clip=null;
 const setClip=(b,n)=>{clip=new File([b],n,{type:b.type||"audio/mp4"});$("hsh").hidden=false};
